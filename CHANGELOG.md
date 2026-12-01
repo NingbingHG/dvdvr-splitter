@@ -3,6 +3,14 @@
 All notable changes to this project.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.4.1] — 2026-12-01
+
+### Fixed
+- **Language switch did nothing.** qfluentwidgets' `ComboBox` is not a
+  `QComboBox`: `addItem(text, userData)` drops the user data, so
+  `currentData()` was always `None` and the handler returned early.
+  Switched to an index → language-code map; also fixes the combo showing
+  "中文" at startup regardless of the saved language.
 ## [2.4.0] — 2026-12-01
 
 ### Changed

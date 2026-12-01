@@ -58,7 +58,7 @@ from typing import Callable, List, Optional
 
 SECTOR = 2048
 APP_NAME = "DVD-VR Splitter"
-APP_VERSION = "2.4.0"
+APP_VERSION = "2.4.1"
 
 # Windows 控制台默认 GBK；被重定向（管道/文件）时改用 UTF-8，避免乱码
 if sys.platform == "win32":
@@ -1418,10 +1418,11 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             self.lbl_title = SubtitleLabel()
             self.lbl_lang = BodyLabel()
             self.cmb_lang = ComboBox()
-            for code in LANGS:
-                self.cmb_lang.addItem(LANG_LABELS[code], code)
-            idx = self.cmb_lang.findData(get_lang())
-            self.cmb_lang.setCurrentIndex(max(0, idx))
+            self._lang_codes = list(LANGS)
+            for code in self._lang_codes:
+                self.cmb_lang.addItem(LANG_LABELS[code])
+            idx = self._lang_codes.index(get_lang()) if get_lang() in self._lang_codes else 0
+            self.cmb_lang.setCurrentIndex(idx)
             self.cmb_lang.currentIndexChanged.connect(self.on_lang_changed)
             self.btn_about = PushButton()
             self.btn_about.clicked.connect(self.show_about)
@@ -1606,8 +1607,10 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             self.btn_tab_list.setChecked(index == 1)
 
         # ---- 语言
-        def on_lang_changed(self, _idx):
-            code = self.cmb_lang.currentData()
+        def on_lang_changed(self, idx):
+            if not (0 <= idx < len(getattr(self, "_lang_codes", []))):
+                return
+            code = self._lang_codes[idx]
             if not code or code == get_lang():
                 return
             set_lang(code)

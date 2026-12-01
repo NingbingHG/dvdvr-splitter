@@ -3,7 +3,7 @@
 按 DVD-VR 光盘 **IFO 里的节目表**，把 `VR_MOVIE.VRO` 无损拆成一个个 `.mpg`。
 是 [spinningbanana/dvd-rtr-vmg0-splitter](https://github.com/spinningbanana/dvd-rtr-vmg0-splitter) 的重写版。
 
-- 版本：**2.4.0**
+- 版本：**2.4.1**
 - 语言：**中文 / 日本語 / English**（界面右上角切换，选择会记住）
 - 许可：GPL-3.0（沿用原项目）
 - 依赖：Python 3.9+；GUI 需 PySide6；`--remux` 需 ffmpeg
@@ -163,6 +163,12 @@ python dvdvr_split.py --ifo ... --vro ... -o D:\out --programs 2 --remux --lang 
 - 新增 **「读取错误时跳过」** 选项（命令行 `--skip-errors`）：光盘有划痕时可跳过坏块继续导出，
   跳过的位置会写进日志。
 
+### 2.4.1 修复（2026-12-01）
+
+- **切换语言没反应**：Fluent 的 `ComboBox` 不是 `QComboBox`，`addItem(text, data)` 会丢掉 userData，
+  于是 `currentData()` 恒为 `None`，语言处理函数直接 return。
+  改为「索引 → 语言代码」映射；顺带修好启动时下拉框不显示当前语言的问题（以前总是显示“中文”）。
+- 日期筛选/排序同理，已在本版前一次提交改为索引映射。
 ### 2.4.0 新增（2026-12-01）
 
 - 界面改为**紧凑布局**：卡片内边距缩小、控件分行排列，窗口最小尺寸 880×540
