@@ -58,7 +58,7 @@ from typing import Callable, List, Optional
 
 SECTOR = 2048
 APP_NAME = "DVD-VR Splitter"
-APP_VERSION = "2.2.0"
+APP_VERSION = "2.3.0"
 
 # Windows 控制台默认 GBK；被重定向（管道/文件）时改用 UTF-8，避免乱码
 if sys.platform == "win32":
@@ -168,6 +168,7 @@ STR = {
         "fmt.mp4": "MP4（H.264，去横纹）",
         "log.transcoding": "    转码 MP4（libx264 CRF {crf}，{deint}）…",
         "log.deint_none": "源为逐行，无需去横纹",
+        "log.deint_off": "去横纹已关闭（按原样编码）",
         "log.deint_bwdif": "隔行源（{order}），bwdif 去横纹（{mode}）",
         "err.mp4_failed": "MP4 转码失败：\n{e}",
         "chk.remux": "用 ffmpeg 重封装成规整 MPG（慢，但兼容性更好）",
@@ -228,6 +229,7 @@ STR = {
         "msg.same_drive_pick": "这个目录在 {drive} 上，和输入文件是同一个盘（通常是光驱，不可写）。\n请换成本地硬盘上的目录。",
         "err.read_failed": "读取 VRO 失败：偏移 {off} 字节（已写入 {got}/{want} 字节）\n{e}\n\n常见原因：\n  • 摄像机/录像机断电或电池耗尽（USB 连接会立刻中断）\n  • USB 数据线松动、接触不良或被拔出\n  • 光盘有划痕/脏污，或虚拟光驱掉线、镜像文件不完整\n\n建议：给设备接上电源适配器、重新插好数据线后重试；或先把 VR_MOVIE.VRO 复制到本地硬盘再处理；确实读不出的坏块可勾选「读取错误时跳过」。",
         "log.skip_block": "    ! 读取失败，已跳过 {n} 字节（偏移 {off}）",
+        "chk.deint": "MP4 去横纹（反交错）",
         "chk.skip_errors": "读取错误时跳过（光盘有划痕时用）",
         "err.out_create": "无法创建输出目录：\n{path}\n{e}\n\n请换成本地硬盘上的目录（光盘 / 虚拟光驱 / 只读镜像是不能写入的），例如 D:\\Videos\\DVD_OUT。",
         "err.out_readonly": "输出目录不可写：\n{path}\n\n请换成本地硬盘上的目录（光盘 / 虚拟光驱 / 只读镜像是不能写入的），例如 D:\\Videos\\DVD_OUT。",
@@ -276,6 +278,7 @@ STR = {
         "fmt.mp4": "MP4（H.264・横縞除去）",
         "log.transcoding": "    MP4 に変換中（libx264 CRF {crf}、{deint}）…",
         "log.deint_none": "プログレッシブのため横縞処理は不要",
+        "log.deint_off": "横縞除去はオフ（そのまま変換）",
         "log.deint_bwdif": "インターレース（{order}）→ bwdif で横縞除去（{mode}）",
         "err.mp4_failed": "MP4 への変換に失敗しました:\n{e}",
         "chk.remux": "ffmpeg で再マックスして整った MPG にする（遅いが互換性が高い）",
@@ -336,6 +339,7 @@ STR = {
         "msg.same_drive_pick": "このフォルダーは {drive} 上にあり、入力ファイルと同じドライブです（通常は光学ドライブで書き込み不可）。\nローカルディスク上のフォルダーを選んでください。",
         "err.read_failed": "VRO の読み込みに失敗しました: オフセット {off} バイト（{got}/{want} バイト書き込み済み）\n{e}\n\nよくある原因:\n  • カメラ／レコーダーの電源が切れた、バッテリー切れ（USB 接続が瞬断します）\n  • USB ケーブルの接触不良・抜け\n  • ディスクの傷・汚れ、仮想ドライブの切断、イメージの破損\n\n対処: AC アダプターで給電し、ケーブルを接続し直してから再試行してください。VR_MOVIE.VRO をローカルディスクにコピーしてから処理するのも有効です。読めないブロックは「読み取りエラーをスキップ」で続行できます。",
         "log.skip_block": "    ! 読み取り失敗、{n} バイトをスキップ（オフセット {off}）",
+        "chk.deint": "MP4 の横縞除去（反インターレース）",
         "chk.skip_errors": "読み取りエラーをスキップ（傷んだディスク向け）",
         "err.out_create": "出力先フォルダーを作成できません:\n{path}\n{e}\n\nローカルディスク上のフォルダーを指定してください（光学ディスク / 仮想ドライブ / 読み取り専用イメージには書き込めません）。例: D:\\Videos\\DVD_OUT",
         "err.out_readonly": "出力先フォルダーに書き込めません:\n{path}\n\nローカルディスク上のフォルダーを指定してください（光学ディスク / 仮想ドライブ / 読み取り専用イメージには書き込めません）。",
@@ -384,6 +388,7 @@ STR = {
         "fmt.mp4": "MP4 (H.264, deinterlaced)",
         "log.transcoding": "    transcoding MP4 (libx264 CRF {crf}, {deint})…",
         "log.deint_none": "progressive source, no deinterlacing needed",
+        "log.deint_off": "deinterlacing disabled (encode as-is)",
         "log.deint_bwdif": "interlaced ({order}) → bwdif deinterlacing ({mode})",
         "err.mp4_failed": "MP4 transcode failed:\n{e}",
         "chk.remux": "Remux to clean MPG with ffmpeg (slower, better compatibility)",
@@ -444,6 +449,7 @@ STR = {
         "msg.same_drive_pick": "That folder is on {drive}, the same drive as the input file (usually an optical drive, not writable).\nPlease choose a folder on a local disk.",
         "err.read_failed": "Failed to read VRO at offset {off} bytes (wrote {got}/{want})\n{e}\n\nTypical causes:\n  • the camcorder/recorder lost power or its battery ran out (the USB link drops instantly)\n  • loose, unplugged or faulty USB cable\n  • scratched/dirty disc, virtual drive disconnected, incomplete image file\n\nSuggestion: power the device from AC, reconnect the cable and retry; or copy VR_MOVIE.VRO to a local disk first. Blocks that still fail can be skipped with \"skip read errors\".",
         "log.skip_block": "    ! read error, skipped {n} bytes (offset {off})",
+        "chk.deint": "Deinterlace MP4",
         "chk.skip_errors": "Skip read errors (for scratched discs)",
         "err.out_create": "Cannot create output folder:\n{path}\n{e}\n\nChoose a folder on a local disk — optical discs, virtual drives and read-only images cannot be written to. e.g. D:\\Videos\\DVD_OUT",
         "err.out_readonly": "Output folder is not writable:\n{path}\n\nChoose a folder on a local disk — optical discs, virtual drives and read-only images cannot be written to.",
@@ -888,11 +894,25 @@ def temp_vob() -> str:
     return path
 
 
+def run_quiet(cmd, **kw):
+    """运行外部程序但不弹控制台窗口（pythonw / 打包后的 GUI 必需）"""
+    import subprocess
+    flags = 0
+    si = None
+    if os.name == "nt":
+        flags = 0x08000000                       # CREATE_NO_WINDOW
+        si = subprocess.STARTUPINFO()
+        si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        si.wShowWindow = 0                       # SW_HIDE
+    return subprocess.run(cmd, capture_output=True, creationflags=flags,
+                          startupinfo=si, **kw)
+
+
 def remux_with_ffmpeg(raw_path: str, final_path: str, ffmpeg: str) -> None:
     import subprocess
     cmd = [ffmpeg, "-hide_banner", "-v", "error", "-y", "-i", raw_path,
            "-map", "0", "-c", "copy", "-f", "mpeg", final_path]
-    p = subprocess.run(cmd, capture_output=True)
+    p = run_quiet(cmd)
     if p.returncode != 0:
         raise DVDVRError(t("err.remux_failed", e=p.stderr.decode("utf-8", "replace")[:2000]))
 
@@ -919,10 +939,9 @@ def probe_field_order(path: str, ffprobe: Optional[str]) -> str:
         return "unknown"
     import subprocess
     try:
-        p = subprocess.run([ffprobe, "-v", "error", "-select_streams", "v:0",
-                            "-show_entries", "stream=field_order",
-                            "-of", "default=nw=1:nk=1", path],
-                           capture_output=True, timeout=60)
+        p = run_quiet([ffprobe, "-v", "error", "-select_streams", "v:0",
+                       "-show_entries", "stream=field_order",
+                       "-of", "default=nw=1:nk=1", path], timeout=60)
         if p.returncode == 0:
             txt = p.stdout.decode("utf-8", "replace").strip().splitlines()
             if txt:
@@ -947,7 +966,7 @@ def transcode_mp4(raw_path: str, final_path: str, ffmpeg: str, ffprobe: Optional
             interlaced = True
         elif order == "unknown":
             interlaced = True          # DVD 摄像机基本都是隔行，未知时按隔行处理更安全
-    note = t("log.deint_none")
+    note = t("log.deint_off") if deint == "off" else t("log.deint_none")
     vf = None
     if interlaced:
         mode = "send_field" if deint == "field" else "send_frame"
@@ -968,7 +987,7 @@ def transcode_mp4(raw_path: str, final_path: str, ffmpeg: str, ffprobe: Optional
     last = b""
     for fps_opt in (["-fps_mode", "cfr"], ["-vsync", "cfr"]):
         cmd = base + fps_opt + tail
-        p = subprocess.run(cmd, capture_output=True)
+        p = run_quiet(cmd)
         if p.returncode == 0:
             return note
         last = p.stderr
@@ -1197,15 +1216,40 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
         from PySide6.QtCore import Qt, QThread, Signal
         from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPixmap
         from PySide6.QtWidgets import (
-            QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
-            QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMessageBox,
-            QProgressBar, QPushButton, QTableWidget, QTableWidgetItem, QTextEdit,
+            QApplication, QDialog, QDialogButtonBox, QFileDialog, QHBoxLayout,
+            QHeaderView, QLabel, QLineEdit, QMessageBox, QTableWidgetItem,
             QVBoxLayout, QWidget)
     except ImportError:
         print("PySide6 is required for the GUI / 图形界面需要 PySide6:\n"
               "  pip install PySide6\n"
               "or use CLI:  dvdvr_split.py --ifo ... --vro ... -o ...", file=sys.stderr)
         return 2
+    try:
+        from qfluentwidgets import (
+            PushButton, PrimaryPushButton, ComboBox, CheckBox, TableWidget,
+            ProgressBar, TextEdit, LineEdit, BodyLabel, StrongBodyLabel, SubtitleLabel,
+            SimpleCardWidget, setTheme, Theme, setThemeColor)
+    except ImportError:
+        print("PySide6-Fluent-Widgets is required for the GUI / 图形界面需要 PySide6-Fluent-Widgets:\n"
+              "  pip install PySide6-Fluent-Widgets", file=sys.stderr)
+        return 2
+
+    class Card(SimpleCardWidget):
+        """带标题的卡片，替代 QGroupBox"""
+
+        def __init__(self, title: str = ""):
+            super().__init__()
+            self._v = QVBoxLayout(self)
+            self._v.setContentsMargins(16, 12, 16, 14)
+            self._v.setSpacing(10)
+            self._title = StrongBodyLabel(title)
+            self._v.addWidget(self._title)
+            self.body = QVBoxLayout()
+            self.body.setSpacing(8)
+            self._v.addLayout(self.body)
+
+        def setTitle(self, text: str):
+            self._title.setText(text)
 
     class Worker(QThread):
         progress = Signal(int, int)
@@ -1297,7 +1341,8 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
     class Window(QWidget):
         def __init__(self, prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = False):
             super().__init__()
-            self.setMinimumSize(920, 660)
+            self.setMinimumSize(1120, 720)
+            self.resize(1180, 800)
             self.info: Optional[DiscInfo] = None
             self.worker: Optional[Worker] = None
             self._build()
@@ -1318,16 +1363,16 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
 
         # ---- 构建界面（不设文字，文字统一在 retranslate 里设）
         def _build(self):
+            self.setObjectName("root")
+            self.setStyleSheet("QWidget#root{background-color:#1c1c1c;}")
             lay = QVBoxLayout(self)
+            lay.setContentsMargins(16, 12, 16, 14)
+            lay.setSpacing(10)
 
             top = QHBoxLayout()
-            self.lbl_title = QLabel()
-            f = self.lbl_title.font()
-            f.setBold(True)
-            f.setPointSize(f.pointSize() + 2)
-            self.lbl_title.setFont(f)
-            self.lbl_lang = QLabel()
-            self.cmb_lang = QComboBox()
+            self.lbl_title = SubtitleLabel()
+            self.lbl_lang = BodyLabel()
+            self.cmb_lang = ComboBox()
             for code in LANGS:
                 self.cmb_lang.addItem(LANG_LABELS[code], code)
             idx = self.cmb_lang.findData(get_lang())
@@ -1337,29 +1382,29 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             top.addStretch(1)
             top.addWidget(self.lbl_lang)
             top.addWidget(self.cmb_lang)
-            self.btn_about = QPushButton()
+            self.btn_about = PushButton()
             self.btn_about.clicked.connect(self.show_about)
             top.addWidget(self.btn_about)
             lay.addLayout(top)
 
-            self.gb_choose = QGroupBox()
-            g = QVBoxLayout(self.gb_choose)
+            self.gb_choose = Card()
+            g = self.gb_choose.body
             row = QHBoxLayout()
-            self.ed_folder = QLineEdit()
-            self.btn_dir = QPushButton()
+            self.ed_folder = LineEdit()
+            self.btn_dir = PushButton()
             self.btn_dir.clicked.connect(self.pick_dir)
             row.addWidget(self.ed_folder, 1)
             row.addWidget(self.btn_dir)
             g.addLayout(row)
 
             row2 = QHBoxLayout()
-            self.lbl_ifo = QLabel()
-            self.ed_ifo = QLineEdit()
-            self.btn_ifo = QPushButton()
+            self.lbl_ifo = BodyLabel()
+            self.ed_ifo = LineEdit()
+            self.btn_ifo = PushButton()
             self.btn_ifo.clicked.connect(lambda: self.pick_file(self.ed_ifo, t("filter.ifo")))
-            self.lbl_vro = QLabel()
-            self.ed_vro = QLineEdit()
-            self.btn_vro = QPushButton()
+            self.lbl_vro = BodyLabel()
+            self.ed_vro = LineEdit()
+            self.btn_vro = PushButton()
             self.btn_vro.clicked.connect(lambda: self.pick_file(self.ed_vro, t("filter.vro")))
             row2.addWidget(self.lbl_ifo)
             row2.addWidget(self.ed_ifo, 1)
@@ -1369,47 +1414,51 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             row2.addWidget(self.btn_vro)
             g.addLayout(row2)
 
-            self.lbl_info = QLabel()
+            self.lbl_info = BodyLabel()
             self.lbl_info.setWordWrap(True)
             g.addWidget(self.lbl_info)
-            self.btn_load = QPushButton()
+            self.btn_load = PushButton()
             self.btn_load.clicked.connect(self.load_disc)
             g.addWidget(self.btn_load)
             lay.addWidget(self.gb_choose)
 
-            self.gb_programs = QGroupBox()
-            v = QVBoxLayout(self.gb_programs)
-            self.table = QTableWidget(0, 6)
+            self.gb_programs = Card()
+            v = self.gb_programs.body
+            self.table = TableWidget()
+            self.table.setColumnCount(6)
             self.table.verticalHeader().setVisible(False)
             self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
             self.table.horizontalHeader().setStretchLastSection(True)
             v.addWidget(self.table)
             row3 = QHBoxLayout()
-            self.btn_all = QPushButton()
-            self.btn_none = QPushButton()
+            self.btn_all = PushButton()
+            self.btn_none = PushButton()
             self.btn_all.clicked.connect(lambda: self.check_all(True))
             self.btn_none.clicked.connect(lambda: self.check_all(False))
-            self.lbl_fmt = QLabel()
-            self.cmb_fmt = QComboBox()
-            self.chk_skip = QCheckBox()
+            self.lbl_fmt = BodyLabel()
+            self.cmb_fmt = ComboBox()
+            self.chk_deint = CheckBox()
+            self.chk_deint.setChecked(True)
+            self.chk_skip = CheckBox()
             row3.addWidget(self.btn_all)
             row3.addWidget(self.btn_none)
             row3.addStretch(1)
             row3.addWidget(self.lbl_fmt)
             row3.addWidget(self.cmb_fmt)
+            row3.addWidget(self.chk_deint)
             row3.addWidget(self.chk_skip)
             v.addLayout(row3)
             lay.addWidget(self.gb_programs, 1)
 
-            self.gb_export = QGroupBox()
-            v3 = QVBoxLayout(self.gb_export)
+            self.gb_export = Card()
+            v3 = self.gb_export.body
             row4 = QHBoxLayout()
-            self.ed_out = QLineEdit()
-            self.btn_browse = QPushButton()
+            self.ed_out = LineEdit()
+            self.btn_browse = PushButton()
             self.btn_browse.clicked.connect(self.pick_out)
-            self.btn_start = QPushButton()
+            self.btn_start = PrimaryPushButton()
             self.btn_start.clicked.connect(self.start)
-            self.btn_cancel = QPushButton()
+            self.btn_cancel = PushButton()
             self.btn_cancel.setEnabled(False)
             self.btn_cancel.clicked.connect(self.cancel)
             row4.addWidget(self.ed_out, 1)
@@ -1417,12 +1466,12 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             row4.addWidget(self.btn_start)
             row4.addWidget(self.btn_cancel)
             v3.addLayout(row4)
-            self.pbar = QProgressBar()
+            self.pbar = ProgressBar()
             self.pbar.setValue(0)
             v3.addWidget(self.pbar)
             lay.addWidget(self.gb_export)
 
-            self.log = QTextEdit()
+            self.log = TextEdit()
             self.log.setReadOnly(True)
             self.log.setMaximumHeight(160)
             lay.addWidget(self.log)
@@ -1460,6 +1509,7 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             self.cmb_fmt.clear()
             self.cmb_fmt.addItems([t("fmt.mpg"), t("fmt.remux"), t("fmt.mp4")])
             self.cmb_fmt.setCurrentIndex(cur if cur >= 0 else 0)
+            self.chk_deint.setText(t("chk.deint"))
             self.chk_skip.setText(t("chk.skip_errors"))
             self.gb_export.setTitle(t("group.export"))
             self.btn_browse.setText(t("btn.browse"))
@@ -1521,6 +1571,7 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             dlg = QDialog(self)
             dlg.setWindowTitle(t("about.title"))
             dlg.setMinimumWidth(580)
+            dlg.setStyleSheet("QDialog{background-color:#1f1f1f;} QLabel{color:#e8e8e8;}")
             v = QVBoxLayout(dlg)
             v.addWidget(QLabel("<b>%s</b>　v%s" % (t("app.name"), APP_VERSION)))
 
@@ -1685,7 +1736,9 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             self.btn_start.setEnabled(False)
             self.btn_cancel.setEnabled(True)
             fmt = ("mpg", "remux", "mp4")[max(0, self.cmb_fmt.currentIndex())]
-            self.worker = Worker(self.info, out, progs, fmt, self.chk_skip.isChecked())
+            deint = "auto" if self.chk_deint.isChecked() else "off"
+            self.worker = Worker(self.info, out, progs, fmt, self.chk_skip.isChecked(),
+                                 deint=deint)
             self.worker.progress.connect(self.on_progress)
             self.worker.log.connect(self.logln)
             self.worker.done.connect(self.on_done)
@@ -1711,6 +1764,18 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
                 self.logln(t("log.cancelling"))
 
     app = QApplication(sys.argv)
+    setTheme(Theme.DARK)
+    setThemeColor("#1f9eb4")
+    _ico = resource_path("icon.ico")
+    if os.path.isfile(_ico):
+        app.setWindowIcon(QIcon(_ico))
+    if os.name == "nt":
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+                "NingbingHG.DVDVRSplitter")
+        except Exception:
+            pass
     w = Window(prefill_ifo, prefill_vro, show_about)
     w.show()
     return app.exec()

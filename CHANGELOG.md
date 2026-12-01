@@ -3,6 +3,20 @@
 All notable changes to this project.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.3.0] — 2026-12-01
+
+### Changed
+- New Fluent (dark) UI built on **PySide6-Fluent-Widgets** (8k+ stars): card
+  layout, rounded controls, accent-coloured primary button, redesigned icon.
+- The MP4 deinterlacing step is now **optional**: GUI checkbox
+  ("Deinterlace MP4") and `--deint auto|frame|field|off`.
+- ffmpeg / ffprobe are launched with `CREATE_NO_WINDOW`, so no console window
+  flashes while a video is being muxed or transcoded.
+- New application icon (split DVD + play triangle) used for the window, the
+  taskbar (via AppUserModelID) and the built exe.
+
+### Added
+- `requirements.txt` now lists `PySide6-Fluent-Widgets`.
 ## [2.2.0] — 2026-11-23
 
 ### Added

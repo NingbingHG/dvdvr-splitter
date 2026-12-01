@@ -3,7 +3,7 @@
 按 DVD-VR 光盘 **IFO 里的节目表**，把 `VR_MOVIE.VRO` 无损拆成一个个 `.mpg`。
 是 [spinningbanana/dvd-rtr-vmg0-splitter](https://github.com/spinningbanana/dvd-rtr-vmg0-splitter) 的重写版。
 
-- 版本：**2.2.0**
+- 版本：**2.3.0**
 - 语言：**中文 / 日本語 / English**（界面右上角切换，选择会记住）
 - 许可：GPL-3.0（沿用原项目）
 - 依赖：Python 3.9+；GUI 需 PySide6；`--remux` 需 ffmpeg
@@ -75,6 +75,13 @@ vvob_t（21 字节）: attr(2) 录制时间(5) data1(1) format_id(1) s_ptm(4+2) 
 输出文件按 **IFO 里的录制日期时间**命名：`2026-11-11_17-36-20.mpg`；
 没有录制时间时退回 `program_01.mpg`；同名自动加 `_2`。
 
+### 界面（2.3.0：Fluent 深色界面）
+
+基于 [PySide6-Fluent-Widgets](https://github.com/zhiyiYo/PySide6-Fluent-Widgets)（8k+ star）重做了界面：深色卡片、圆角控件、主色按钮，图标也重新设计（切割的光盘 + 播放三角）。
+
+<img src="screenshots/v2.3.0/ui-zh.png" width="720">
+
+<img src="screenshots/v2.3.0/icon.png" width="96">
 ### 输出格式（2.2.0 新增 MP4）
 
 界面上「节目列表」右下角有 **输出格式** 下拉框，命令行用 `--format`：
@@ -83,7 +90,7 @@ vvob_t（21 字节）: attr(2) 录制时间(5) data1(1) format_id(1) s_ptm(4+2) 
 |---|---|---|
 | `mpg` | **无损直拷**，最快（68 MB 约 0.1 秒） | 存档、后期剪辑 |
 | `remux` | 用 ffmpeg 重封装成规整 MPG（不重编码） | 某些播放器/软件不认原始 VOB 时间戳时 |
-| `mp4` | **H.264 + AAC，自动去横纹**，质量优先 | 手机/电视/微信直接播放 |
+| `mp4` | **H.264 + AAC**，质量优先；去横纹可选（界面「MP4 去横纹」复选框 / `--deint`） | 手机/电视/微信直接播放 |
 
 MP4 的默认参数（质量优先）：
 
@@ -105,16 +112,6 @@ python dvdvr_split.py --ifo ... --vro ... -o D:\out --format mp4
 python dvdvr_split.py --ifo ... --vro ... -o D:\out --format mp4 --crf 12 --preset veryslow
 python dvdvr_split.py --ifo ... --vro ... -o D:\out --format mp4 --deint field
 ```
-
-#### 去横纹效果（同一帧对比，实测素材）
-
-| 原始 MPG（隔行源，有横纹） | MP4 输出（bwdif 反交错） |
-|---|---|
-| <img src="screenshots/v2.2.0/mp4-before.png" width="420"> | <img src="screenshots/v2.2.0/mp4-after.png" width="420"> |
-
-界面里的「输出格式」下拉框：
-
-<img src="screenshots/v2.2.0/gui-format-zh.png" width="620">
 
 ### 命令行
 
@@ -157,6 +154,13 @@ python dvdvr_split.py --ifo ... --vro ... -o D:\out --programs 2 --remux --lang 
 - 新增 **「读取错误时跳过」** 选项（命令行 `--skip-errors`）：光盘有划痕时可跳过坏块继续导出，
   跳过的位置会写进日志。
 
+### 2.3.0 新增（2026-12-01）
+
+- **界面换成 PySide6-Fluent-Widgets**（深色 Fluent 风格，卡片式布局）
+- **去横纹改为可选项**：界面「MP4 去横纹（反交错）」复选框，命令行 `--deint auto|off`
+- **子进程不再弹控制台窗口**：ffmpeg / ffprobe 全部以 `CREATE_NO_WINDOW` 运行
+- **重新设计程序图标**：渐变底 + 切开的光盘 + 播放三角，任务栏/标题栏/exe 图标统一
+  （并设置 AppUserModelID，任务栏显示自己的图标而不是 Python 图标）
 ### 2.2.0 新增（2026-11-23）
 
 - **MP4 输出**（H.264 + AAC），质量优先：CRF 16 / preset slow；
