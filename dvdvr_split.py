@@ -58,7 +58,7 @@ from typing import Callable, List, Optional
 
 SECTOR = 2048
 APP_NAME = "DVD-VR Splitter"
-APP_VERSION = "2.3.0"
+APP_VERSION = "2.4.0"
 
 # Windows 控制台默认 GBK；被重定向（管道/文件）时改用 UTF-8，避免乱码
 if sys.platform == "win32":
@@ -229,6 +229,19 @@ STR = {
         "msg.same_drive_pick": "这个目录在 {drive} 上，和输入文件是同一个盘（通常是光驱，不可写）。\n请换成本地硬盘上的目录。",
         "err.read_failed": "读取 VRO 失败：偏移 {off} 字节（已写入 {got}/{want} 字节）\n{e}\n\n常见原因：\n  • 摄像机/录像机断电或电池耗尽（USB 连接会立刻中断）\n  • USB 数据线松动、接触不良或被拔出\n  • 光盘有划痕/脏污，或虚拟光驱掉线、镜像文件不完整\n\n建议：给设备接上电源适配器、重新插好数据线后重试；或先把 VR_MOVIE.VRO 复制到本地硬盘再处理；确实读不出的坏块可勾选「读取错误时跳过」。",
         "log.skip_block": "    ! 读取失败，已跳过 {n} 字节（偏移 {off}）",
+        "label.dir": "目录",
+        "tab.export": "导出",
+        "tab.list": "节目列表",
+        "filter.label": "日期",
+        "filter.all": "全部（{n}）",
+        "sort.label": "排序",
+        "sort.time_asc": "时间 ↑",
+        "sort.time_desc": "时间 ↓",
+        "sort.size_desc": "大小 ↓",
+        "sort.size_asc": "大小 ↑",
+        "sort.index": "节目号",
+        "list.stat": "共 {n} 个，已选 {m} 个",
+        "label.out": "输出目录",
         "chk.deint": "MP4 去横纹（反交错）",
         "chk.skip_errors": "读取错误时跳过（光盘有划痕时用）",
         "err.out_create": "无法创建输出目录：\n{path}\n{e}\n\n请换成本地硬盘上的目录（光盘 / 虚拟光驱 / 只读镜像是不能写入的），例如 D:\\Videos\\DVD_OUT。",
@@ -339,6 +352,19 @@ STR = {
         "msg.same_drive_pick": "このフォルダーは {drive} 上にあり、入力ファイルと同じドライブです（通常は光学ドライブで書き込み不可）。\nローカルディスク上のフォルダーを選んでください。",
         "err.read_failed": "VRO の読み込みに失敗しました: オフセット {off} バイト（{got}/{want} バイト書き込み済み）\n{e}\n\nよくある原因:\n  • カメラ／レコーダーの電源が切れた、バッテリー切れ（USB 接続が瞬断します）\n  • USB ケーブルの接触不良・抜け\n  • ディスクの傷・汚れ、仮想ドライブの切断、イメージの破損\n\n対処: AC アダプターで給電し、ケーブルを接続し直してから再試行してください。VR_MOVIE.VRO をローカルディスクにコピーしてから処理するのも有効です。読めないブロックは「読み取りエラーをスキップ」で続行できます。",
         "log.skip_block": "    ! 読み取り失敗、{n} バイトをスキップ（オフセット {off}）",
+        "label.dir": "フォルダー",
+        "tab.export": "書き出し",
+        "tab.list": "番組一覧",
+        "filter.label": "日付",
+        "filter.all": "すべて（{n}）",
+        "sort.label": "並び順",
+        "sort.time_asc": "日時 ↑",
+        "sort.time_desc": "日時 ↓",
+        "sort.size_desc": "サイズ ↓",
+        "sort.size_asc": "サイズ ↑",
+        "sort.index": "番組番号",
+        "list.stat": "全 {n} 件・選択 {m} 件",
+        "label.out": "出力先",
         "chk.deint": "MP4 の横縞除去（反インターレース）",
         "chk.skip_errors": "読み取りエラーをスキップ（傷んだディスク向け）",
         "err.out_create": "出力先フォルダーを作成できません:\n{path}\n{e}\n\nローカルディスク上のフォルダーを指定してください（光学ディスク / 仮想ドライブ / 読み取り専用イメージには書き込めません）。例: D:\\Videos\\DVD_OUT",
@@ -449,6 +475,19 @@ STR = {
         "msg.same_drive_pick": "That folder is on {drive}, the same drive as the input file (usually an optical drive, not writable).\nPlease choose a folder on a local disk.",
         "err.read_failed": "Failed to read VRO at offset {off} bytes (wrote {got}/{want})\n{e}\n\nTypical causes:\n  • the camcorder/recorder lost power or its battery ran out (the USB link drops instantly)\n  • loose, unplugged or faulty USB cable\n  • scratched/dirty disc, virtual drive disconnected, incomplete image file\n\nSuggestion: power the device from AC, reconnect the cable and retry; or copy VR_MOVIE.VRO to a local disk first. Blocks that still fail can be skipped with \"skip read errors\".",
         "log.skip_block": "    ! read error, skipped {n} bytes (offset {off})",
+        "label.dir": "Folder",
+        "tab.export": "Export",
+        "tab.list": "Programs",
+        "filter.label": "Date",
+        "filter.all": "All ({n})",
+        "sort.label": "Sort",
+        "sort.time_asc": "Time ↑",
+        "sort.time_desc": "Time ↓",
+        "sort.size_desc": "Size ↓",
+        "sort.size_asc": "Size ↑",
+        "sort.index": "Program #",
+        "list.stat": "{n} total · {m} selected",
+        "label.out": "Output folder",
         "chk.deint": "Deinterlace MP4",
         "chk.skip_errors": "Skip read errors (for scratched discs)",
         "err.out_create": "Cannot create output folder:\n{path}\n{e}\n\nChoose a folder on a local disk — optical discs, virtual drives and read-only images cannot be written to. e.g. D:\\Videos\\DVD_OUT",
@@ -1216,9 +1255,9 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
         from PySide6.QtCore import Qt, QThread, Signal
         from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPixmap
         from PySide6.QtWidgets import (
-            QApplication, QDialog, QDialogButtonBox, QFileDialog, QHBoxLayout,
-            QHeaderView, QLabel, QLineEdit, QMessageBox, QTableWidgetItem,
-            QVBoxLayout, QWidget)
+            QApplication, QDialog, QDialogButtonBox, QFileDialog, QHBoxLayout, QSizePolicy,
+            QHeaderView, QLabel, QLineEdit, QMessageBox, QStackedWidget,
+            QTableWidgetItem, QVBoxLayout, QWidget)
     except ImportError:
         print("PySide6 is required for the GUI / 图形界面需要 PySide6:\n"
               "  pip install PySide6\n"
@@ -1240,12 +1279,12 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
         def __init__(self, title: str = ""):
             super().__init__()
             self._v = QVBoxLayout(self)
-            self._v.setContentsMargins(16, 12, 16, 14)
-            self._v.setSpacing(10)
+            self._v.setContentsMargins(12, 8, 12, 10)
+            self._v.setSpacing(6)
             self._title = StrongBodyLabel(title)
             self._v.addWidget(self._title)
             self.body = QVBoxLayout()
-            self.body.setSpacing(8)
+            self.body.setSpacing(6)
             self._v.addLayout(self.body)
 
         def setTitle(self, text: str):
@@ -1341,10 +1380,14 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
     class Window(QWidget):
         def __init__(self, prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = False):
             super().__init__()
-            self.setMinimumSize(1120, 720)
-            self.resize(1180, 800)
+            self.setMinimumSize(880, 540)
+            self.resize(1000, 640)
             self.info: Optional[DiscInfo] = None
             self.worker: Optional[Worker] = None
+            self._checked = set()      # 已勾选的节目号
+            self._row_progs: List[Program] = []
+            self._date_keys = [None]
+            self._sort_modes = ["time_asc", "time_desc", "size_desc", "size_asc", "index"]
             self._build()
             ico = resource_path("icon.ico")
             if os.path.isfile(ico):
@@ -1361,15 +1404,17 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
                 from PySide6.QtCore import QTimer
                 QTimer.singleShot(0, self.show_about)
 
-        # ---- 构建界面（不设文字，文字统一在 retranslate 里设）
+        # ---- 构建界面（文字统一在 retranslate 里设）
         def _build(self):
             self.setObjectName("root")
             self.setStyleSheet("QWidget#root{background-color:#1c1c1c;}")
             lay = QVBoxLayout(self)
-            lay.setContentsMargins(16, 12, 16, 14)
-            lay.setSpacing(10)
+            lay.setContentsMargins(14, 10, 14, 12)
+            lay.setSpacing(8)
 
+            # 顶栏：标题 + 语言 + 关于
             top = QHBoxLayout()
+            top.setSpacing(8)
             self.lbl_title = SubtitleLabel()
             self.lbl_lang = BodyLabel()
             self.cmb_lang = ComboBox()
@@ -1378,103 +1423,187 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             idx = self.cmb_lang.findData(get_lang())
             self.cmb_lang.setCurrentIndex(max(0, idx))
             self.cmb_lang.currentIndexChanged.connect(self.on_lang_changed)
+            self.btn_about = PushButton()
+            self.btn_about.clicked.connect(self.show_about)
             top.addWidget(self.lbl_title)
             top.addStretch(1)
             top.addWidget(self.lbl_lang)
             top.addWidget(self.cmb_lang)
-            self.btn_about = PushButton()
-            self.btn_about.clicked.connect(self.show_about)
             top.addWidget(self.btn_about)
             lay.addLayout(top)
 
-            self.gb_choose = Card()
-            g = self.gb_choose.body
-            row = QHBoxLayout()
-            self.ed_folder = LineEdit()
-            self.btn_dir = PushButton()
-            self.btn_dir.clicked.connect(self.pick_dir)
-            row.addWidget(self.ed_folder, 1)
-            row.addWidget(self.btn_dir)
-            g.addLayout(row)
+            # 二级界面切换
+            tabs = QHBoxLayout()
+            tabs.setSpacing(6)
+            self.btn_tab_export = PushButton()
+            self.btn_tab_list = PushButton()
+            for b in (self.btn_tab_export, self.btn_tab_list):
+                b.setCheckable(True)
+                b.setMinimumWidth(96)
+            self.btn_tab_export.clicked.connect(lambda: self._switch(0))
+            self.btn_tab_list.clicked.connect(lambda: self._switch(1))
+            self.lbl_stat = BodyLabel()
+            tabs.addWidget(self.btn_tab_export)
+            tabs.addWidget(self.btn_tab_list)
+            tabs.addStretch(1)
+            tabs.addWidget(self.lbl_stat)
+            lay.addLayout(tabs)
 
-            row2 = QHBoxLayout()
-            self.lbl_ifo = BodyLabel()
-            self.ed_ifo = LineEdit()
+            self.stack = QStackedWidget()
+            lay.addWidget(self.stack, 1)
+
+            # ===== 页 1：导出 =====
+            page1 = QWidget()
+            v = QVBoxLayout(page1)
+            v.setContentsMargins(0, 0, 0, 0)
+            v.setSpacing(8)
+
+            self.card_choose = Card()
+            g = self.card_choose.body
             self.btn_ifo = PushButton()
             self.btn_ifo.clicked.connect(lambda: self.pick_file(self.ed_ifo, t("filter.ifo")))
-            self.lbl_vro = BodyLabel()
-            self.ed_vro = LineEdit()
             self.btn_vro = PushButton()
             self.btn_vro.clicked.connect(lambda: self.pick_file(self.ed_vro, t("filter.vro")))
-            row2.addWidget(self.lbl_ifo)
-            row2.addWidget(self.ed_ifo, 1)
-            row2.addWidget(self.btn_ifo)
-            row2.addWidget(self.lbl_vro)
-            row2.addWidget(self.ed_vro, 1)
-            row2.addWidget(self.btn_vro)
-            g.addLayout(row2)
+            self.btn_dir = PushButton()
+            self.btn_dir.clicked.connect(self.pick_dir)
+            self.btn_load = PushButton()
+            self.btn_load.clicked.connect(self.load_disc)
+
+            row_src = QHBoxLayout()
+            row_src.setSpacing(6)
+            self.lbl_src = BodyLabel()
+            self.ed_folder = LineEdit()
+            row_src.addWidget(self.lbl_src)
+            row_src.addWidget(self.ed_folder, 1)
+            row_src.addWidget(self.btn_dir)
+            row_src.addWidget(self.btn_load)
+            g.addLayout(row_src)
+
+            row_ifo = QHBoxLayout()
+            row_ifo.setSpacing(6)
+            self.lbl_ifo = BodyLabel()
+            self.ed_ifo = LineEdit()
+            row_ifo.addWidget(self.lbl_ifo)
+            row_ifo.addWidget(self.ed_ifo, 1)
+            row_ifo.addWidget(self.btn_ifo)
+            g.addLayout(row_ifo)
+
+            row_vro = QHBoxLayout()
+            row_vro.setSpacing(6)
+            self.lbl_vro = BodyLabel()
+            self.ed_vro = LineEdit()
+            row_vro.addWidget(self.lbl_vro)
+            row_vro.addWidget(self.ed_vro, 1)
+            row_vro.addWidget(self.btn_vro)
+            g.addLayout(row_vro)
 
             self.lbl_info = BodyLabel()
             self.lbl_info.setWordWrap(True)
             g.addWidget(self.lbl_info)
-            self.btn_load = PushButton()
-            self.btn_load.clicked.connect(self.load_disc)
-            g.addWidget(self.btn_load)
-            lay.addWidget(self.gb_choose)
+            self.card_choose.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
+            v.addWidget(self.card_choose)
 
-            self.gb_programs = Card()
-            v = self.gb_programs.body
-            self.table = TableWidget()
-            self.table.setColumnCount(6)
-            self.table.verticalHeader().setVisible(False)
-            self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
-            self.table.horizontalHeader().setStretchLastSection(True)
-            v.addWidget(self.table)
-            row3 = QHBoxLayout()
-            self.btn_all = PushButton()
-            self.btn_none = PushButton()
-            self.btn_all.clicked.connect(lambda: self.check_all(True))
-            self.btn_none.clicked.connect(lambda: self.check_all(False))
-            self.lbl_fmt = BodyLabel()
-            self.cmb_fmt = ComboBox()
-            self.chk_deint = CheckBox()
-            self.chk_deint.setChecked(True)
-            self.chk_skip = CheckBox()
-            row3.addWidget(self.btn_all)
-            row3.addWidget(self.btn_none)
-            row3.addStretch(1)
-            row3.addWidget(self.lbl_fmt)
-            row3.addWidget(self.cmb_fmt)
-            row3.addWidget(self.chk_deint)
-            row3.addWidget(self.chk_skip)
-            v.addLayout(row3)
-            lay.addWidget(self.gb_programs, 1)
-
-            self.gb_export = Card()
-            v3 = self.gb_export.body
-            row4 = QHBoxLayout()
+            self.card_export = Card()
+            g2 = self.card_export.body
+            row_out = QHBoxLayout()
+            row_out.setSpacing(6)
+            self.lbl_out = BodyLabel()
             self.ed_out = LineEdit()
             self.btn_browse = PushButton()
             self.btn_browse.clicked.connect(self.pick_out)
+            row_out.addWidget(self.lbl_out)
+            row_out.addWidget(self.ed_out, 1)
+            row_out.addWidget(self.btn_browse)
+            g2.addLayout(row_out)
+
+            row_opt = QHBoxLayout()
+            row_opt.setSpacing(6)
+            self.lbl_fmt = BodyLabel()
+            self.cmb_fmt = ComboBox()
+            self.cmb_fmt.setMinimumWidth(150)
+            self.chk_deint = CheckBox()
+            self.chk_deint.setChecked(True)
+            row_opt.addWidget(self.lbl_fmt)
+            row_opt.addWidget(self.cmb_fmt)
+            row_opt.addWidget(self.chk_deint)
+            row_opt.addStretch(1)
+            g2.addLayout(row_opt)
+
+            row_act = QHBoxLayout()
+            row_act.setSpacing(6)
+            self.chk_skip = CheckBox()
             self.btn_start = PrimaryPushButton()
             self.btn_start.clicked.connect(self.start)
             self.btn_cancel = PushButton()
             self.btn_cancel.setEnabled(False)
             self.btn_cancel.clicked.connect(self.cancel)
-            row4.addWidget(self.ed_out, 1)
-            row4.addWidget(self.btn_browse)
-            row4.addWidget(self.btn_start)
-            row4.addWidget(self.btn_cancel)
-            v3.addLayout(row4)
+            row_act.addWidget(self.chk_skip)
+            row_act.addStretch(1)
+            row_act.addWidget(self.btn_start)
+            row_act.addWidget(self.btn_cancel)
+            g2.addLayout(row_act)
+
             self.pbar = ProgressBar()
             self.pbar.setValue(0)
-            v3.addWidget(self.pbar)
-            lay.addWidget(self.gb_export)
+            g2.addWidget(self.pbar)
+            self.card_export.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
+            v.addWidget(self.card_export)
 
             self.log = TextEdit()
             self.log.setReadOnly(True)
-            self.log.setMaximumHeight(160)
-            lay.addWidget(self.log)
+            self.log.setMaximumHeight(110)
+            v.addWidget(self.log, 1)
+            self.stack.addWidget(page1)
+
+            # ===== 页 2：节目列表（二级界面）=====
+            page2 = QWidget()
+            v2 = QVBoxLayout(page2)
+            v2.setContentsMargins(0, 0, 0, 0)
+            v2.setSpacing(8)
+            self.card_list = Card()
+            g3 = self.card_list.body
+            bar = QHBoxLayout()
+            bar.setSpacing(6)
+            self.btn_all = PushButton()
+            self.btn_none = PushButton()
+            self.btn_all.clicked.connect(lambda: self.check_all(True))
+            self.btn_none.clicked.connect(lambda: self.check_all(False))
+            self.lbl_date = BodyLabel()
+            self.cmb_date = ComboBox()
+            self.cmb_date.setMinimumWidth(150)
+            self.cmb_date.currentIndexChanged.connect(lambda _i: self._fill_table())
+            self.lbl_sort = BodyLabel()
+            self.cmb_sort = ComboBox()
+            self.cmb_sort.setMinimumWidth(110)
+            self.cmb_sort.currentIndexChanged.connect(lambda _i: self._fill_table())
+            bar.addWidget(self.btn_all)
+            bar.addWidget(self.btn_none)
+            bar.addSpacing(10)
+            bar.addWidget(self.lbl_date)
+            bar.addWidget(self.cmb_date)
+            bar.addWidget(self.lbl_sort)
+            bar.addWidget(self.cmb_sort)
+            bar.addStretch(1)
+            g3.addLayout(bar)
+
+            self.table = TableWidget()
+            self.table.setColumnCount(6)
+            self.table.verticalHeader().setVisible(False)
+            self.table.horizontalHeader().setSectionResizeMode(QHeaderView.Interactive)
+            self.table.horizontalHeader().setStretchLastSection(True)
+            for c, w in enumerate((44, 60, 170, 110, 90, 110)):
+                self.table.setColumnWidth(c, w)
+            self.table.itemChanged.connect(self._on_item_changed)
+            g3.addWidget(self.table)
+            v2.addWidget(self.card_list, 1)
+            self.stack.addWidget(page2)
+
+            self._switch(0)
+
+        def _switch(self, index: int):
+            self.stack.setCurrentIndex(index)
+            self.btn_tab_export.setChecked(index == 0)
+            self.btn_tab_list.setChecked(index == 1)
 
         # ---- 语言
         def on_lang_changed(self, _idx):
@@ -1490,7 +1619,10 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             self.lbl_title.setText(t("app.name"))
             self.lbl_lang.setText(t("lang.label"))
             self.btn_about.setText(t("btn.about"))
-            self.gb_choose.setTitle(t("group.choose"))
+            self.btn_tab_export.setText(t("tab.export"))
+            self.btn_tab_list.setText(t("tab.list"))
+            self.card_choose.setTitle(t("group.choose"))
+            self.lbl_src.setText(t("label.dir"))
             self.btn_dir.setText(t("btn.choose_dir"))
             self.ed_folder.setPlaceholderText(t("placeholder.folder"))
             self.lbl_ifo.setText(t("label.ifo"))
@@ -1498,12 +1630,10 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             self.btn_ifo.setText(t("btn.ifo"))
             self.btn_vro.setText(t("btn.vro"))
             self.btn_load.setText(t("btn.load"))
-            self.gb_programs.setTitle(t("group.programs"))
-            self.table.setHorizontalHeaderLabels(
-                [t("col.export"), t("col.index"), t("col.time"),
-                 t("col.duration"), t("col.size"), t("col.offset")])
-            self.btn_all.setText(t("btn.all"))
-            self.btn_none.setText(t("btn.none"))
+            self.card_export.setTitle(t("group.export"))
+            self.lbl_out.setText(t("label.out"))
+            self.ed_out.setPlaceholderText(t("placeholder.out"))
+            self.btn_browse.setText(t("btn.browse"))
             self.lbl_fmt.setText(t("fmt.name"))
             cur = self.cmb_fmt.currentIndex()
             self.cmb_fmt.clear()
@@ -1511,13 +1641,19 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             self.cmb_fmt.setCurrentIndex(cur if cur >= 0 else 0)
             self.chk_deint.setText(t("chk.deint"))
             self.chk_skip.setText(t("chk.skip_errors"))
-            self.gb_export.setTitle(t("group.export"))
-            self.btn_browse.setText(t("btn.browse"))
-            self.ed_out.setPlaceholderText(t("placeholder.out"))
             self.btn_start.setText(t("btn.start"))
             self.btn_cancel.setText(t("btn.cancel"))
+            self.card_list.setTitle(t("group.programs"))
+            self.btn_all.setText(t("btn.all"))
+            self.btn_none.setText(t("btn.none"))
+            self.lbl_date.setText(t("filter.label"))
+            self.lbl_sort.setText(t("sort.label"))
+            self.table.setHorizontalHeaderLabels(
+                [t("col.export"), t("col.index"), t("col.time"),
+                 t("col.duration"), t("col.size"), t("col.offset")])
             self.lbl_info.setText(self._info_text() if self.info else t("info.none"))
             if self.info:
+                self._rebuild_filters()
                 self._fill_table()
 
         def _info_text(self) -> str:
@@ -1539,7 +1675,6 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             pm = QPixmap(path) if os.path.isfile(path) else QPixmap()
             size = 72
             if pm.isNull():
-                # 没有头像文件（例如上游 PR 版本不带图片）→ 画一个字母圆形占位
                 out = QPixmap(size, size)
                 out.fill(Qt.transparent)
                 painter = QPainter(out)
@@ -1627,24 +1762,101 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
                     drive = os.path.splitdrive(os.path.abspath(d))[0]
                     QMessageBox.warning(self, APP_NAME, t("msg.same_drive_pick", drive=drive))
 
+        # ---- 列表：筛选 / 排序 / 勾选
+        @staticmethod
+        def _date_key(p) -> str:
+            if not p.rec_time:
+                return "----"
+            return "%04d-%02d-%02d" % (p.rec_time[0], p.rec_time[1], p.rec_time[2])
+
+        def _visible_programs(self):
+            progs = list(self.info.programs) if self.info else []
+            di = self.cmb_date.currentIndex()
+            d = self._date_keys[di] if 0 <= di < len(self._date_keys) else None
+            if d:
+                progs = [p for p in progs if self._date_key(p) == d]
+            si = self.cmb_sort.currentIndex()
+            mode = self._sort_modes[si] if 0 <= si < len(self._sort_modes) else "time_asc"
+            if mode == "time_desc":
+                progs.sort(key=lambda p: (p.rec_time or (0, 0, 0, 0, 0, 0)))
+                progs.reverse()
+            elif mode == "size_desc":
+                progs.sort(key=lambda p: p.byte_size, reverse=True)
+            elif mode == "size_asc":
+                progs.sort(key=lambda p: p.byte_size)
+            elif mode == "index":
+                progs.sort(key=lambda p: p.index)
+            else:
+                progs.sort(key=lambda p: (p.rec_time or (0, 0, 0, 0, 0, 0), p.index))
+            return progs
+
+        def _rebuild_filters(self):
+            if not self.info:
+                return
+            old_date = self.cmb_date.currentIndex()
+            counts = {}
+            for p in self.info.programs:
+                k = self._date_key(p)
+                counts[k] = counts.get(k, 0) + 1
+            self._date_keys = [None] + sorted(counts)
+            self.cmb_date.blockSignals(True)
+            self.cmb_date.clear()
+            self.cmb_date.addItem(t("filter.all", n=len(self.info.programs)))
+            for k in self._date_keys[1:]:
+                self.cmb_date.addItem("%s  (%d)" % (k, counts[k]))
+            self.cmb_date.setCurrentIndex(old_date if 0 <= old_date < self.cmb_date.count() else 0)
+            self.cmb_date.blockSignals(False)
+
+            old_sort = self.cmb_sort.currentIndex()
+            self.cmb_sort.blockSignals(True)
+            self.cmb_sort.clear()
+            for key in self._sort_modes:
+                self.cmb_sort.addItem(t("sort." + key))
+            self.cmb_sort.setCurrentIndex(old_sort if 0 <= old_sort < self.cmb_sort.count() else 0)
+            self.cmb_sort.blockSignals(False)
+
+        def _on_item_changed(self, item):
+            if item is None or item.column() != 0:
+                return
+            r = item.row()
+            if r < 0 or r >= len(self._row_progs):
+                return
+            p = self._row_progs[r]
+            if item.checkState() == Qt.Checked:
+                self._checked.add(p.index)
+            else:
+                self._checked.discard(p.index)
+            self._update_stat()
+
+        def _update_stat(self):
+            n = len(self.info.programs) if self.info else 0
+            self.lbl_stat.setText(t("list.stat", n=n, m=len(self._checked)) if n else "")
+
         def check_all(self, on):
-            for r in range(self.table.rowCount()):
-                item = self.table.item(r, 0)
-                if item:
-                    item.setCheckState(Qt.Checked if on else Qt.Unchecked)
+            for p in self._row_progs:
+                if on:
+                    self._checked.add(p.index)
+                else:
+                    self._checked.discard(p.index)
+            self._fill_table()
+            self._update_stat()
 
         def logln(self, s):
             self.log.append(s)
 
         def _fill_table(self):
-            info = self.info
-            self.table.setRowCount(len(info.programs))
-            for r, p in enumerate(info.programs):
-                old = self.table.item(r, 0)
-                keep = old.checkState() if old is not None else Qt.Checked
+            if not self.info:
+                self.table.setRowCount(0)
+                self._row_progs = []
+                return
+            progs = self._visible_programs()
+            self._row_progs = progs
+            self.table.blockSignals(True)
+            self.table.setRowCount(len(progs))
+            for r, p in enumerate(progs):
                 chk = QTableWidgetItem()
                 chk.setFlags(Qt.ItemIsUserCheckable | Qt.ItemIsEnabled)
-                chk.setCheckState(keep)
+                chk.setCheckState(Qt.Checked if p.index in self._checked else Qt.Unchecked)
                 self.table.setItem(r, 0, chk)
                 for c, text in enumerate([str(p.index), p.time_label(),
                                           fmt_ptm(p.duration), fmt_bytes(p.byte_size),
@@ -1652,6 +1864,8 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
                     it = QTableWidgetItem(text)
                     it.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
                     self.table.setItem(r, c, it)
+            self.table.blockSignals(False)
+            self._update_stat()
 
         def load_disc(self):
             folder = self.ed_folder.text().strip()
@@ -1681,18 +1895,16 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
 
             self.info = info
             self.lbl_info.setText(self._info_text())
-            self._fill_table()
+            self._checked = set(p.index for p in info.programs)
             lay = info.layout
             if lay:
                 inside = set(lay.usable) | set(lay.partial)
-                for r, p in enumerate(info.programs):
-                    it = self.table.item(r, 0)
-                    if it:
-                        it.setCheckState(Qt.Checked if p.index in inside else Qt.Unchecked)
-                if lay.warnings:
-                    QMessageBox.warning(self, APP_NAME, "\n\n".join(lay.warnings))
+                self._checked = set(p.index for p in info.programs if p.index in inside)
+            self._rebuild_filters()
+            self._fill_table()
+            if lay and lay.warnings:
+                QMessageBox.warning(self, APP_NAME, "\n\n".join(lay.warnings))
             if not self.ed_out.text().strip():
-                # 默认输出到 Windows 的“视频”文件夹（而不是光盘目录）
                 out = videos_dir()
                 if not os.path.isdir(out):
                     try:
@@ -1703,6 +1915,7 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             self.logln(t("log.loaded", n=len(info.programs)))
             if any(p.rec_time is None for p in info.programs):
                 self.logln(t("log.auto_named"))
+            self._switch(1)
 
         def start(self):
             if not self.info:
@@ -1726,8 +1939,7 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             except DVDVRError as e:
                 QMessageBox.critical(self, APP_NAME, str(e))
                 return
-            progs = [p for r, p in enumerate(self.info.programs)
-                     if self.table.item(r, 0) and self.table.item(r, 0).checkState() == Qt.Checked]
+            progs = [p for p in self.info.programs if p.index in self._checked]
             if not progs:
                 QMessageBox.warning(self, APP_NAME, t("msg.no_selection"))
                 return
@@ -1735,6 +1947,7 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             self.pbar.setValue(0)
             self.btn_start.setEnabled(False)
             self.btn_cancel.setEnabled(True)
+            self._switch(0)
             fmt = ("mpg", "remux", "mp4")[max(0, self.cmb_fmt.currentIndex())]
             deint = "auto" if self.chk_deint.isChecked() else "off"
             self.worker = Worker(self.info, out, progs, fmt, self.chk_skip.isChecked(),
@@ -1753,8 +1966,7 @@ def run_gui(prefill_ifo: str = "", prefill_vro: str = "", show_about: bool = Fal
             self.btn_cancel.setEnabled(False)
             self.logln(("✔ " if ok else "✘ ") + msg)
             if ok:
-                QMessageBox.information(self, APP_NAME,
-                                        t("msg.done_body", dir=self.ed_out.text()))
+                QMessageBox.information(self, APP_NAME, t("msg.done_body", dir=self.ed_out.text()))
             else:
                 QMessageBox.warning(self, APP_NAME, msg)
 

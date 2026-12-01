@@ -3,6 +3,21 @@
 All notable changes to this project.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.4.0] — 2026-12-01
+
+### Changed
+- **Compact layout**: smaller card paddings, one control row per line on the
+  export page, window default 1000×640 (min 880×540).
+- **Two-level UI**: the window now has two tabs — *Export* and *Programs* —
+  the program list gets its own full page instead of being squeezed into the
+  main form.
+
+### Added
+- **Date filter** on the program list: the drop-down lists every recording
+  date found in the IFO with its program count ("All (9)", "2026-11-12 (7)", …).
+- **Sorting**: time ↑ / time ↓ / size ↓ / size ↑ / program number.
+- Selection is kept in a set of program numbers, so switching filters or sort
+  order never loses the checked programs; the header shows "N total · M selected".
 ## [2.3.0] — 2026-12-01
 
 ### Changed
